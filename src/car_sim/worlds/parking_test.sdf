@@ -22,10 +22,10 @@
       <static>true</static>
       <link name="ground">
         <collision name="surface">
-          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
         </collision>
         <visual name="asphalt">
-          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
           <material>
             <ambient>0.22 0.22 0.22 1</ambient>
             <diffuse>0.22 0.22 0.22 1</diffuse>
@@ -38,29 +38,35 @@
     <model name="paint">
       <static>true</static>
       <link name="markings">
-        <visual name="left_lane_line">
-          <pose>0 2 0.0005 0 0 0</pose>
-          <geometry><box><size>12 0.10 0.001</size></box></geometry>
+        <!-- The left edge opens into a 3.6 m wide, 5.6 m deep reverse parking bay. -->
+        <visual name="left_approach">
+          <pose>-5.3 2 0.0005 0 0 0</pose>
+          <geometry><box><size>17.4 0.1 0.001</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="left_exit">
+          <pose>10.5 2 0.0005 0 0 0</pose>
+          <geometry><box><size>7 0.1 0.001</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
         </visual>
         <visual name="right_lane_line">
-          <pose>0 -2 0.0005 0 0 0</pose>
-          <geometry><box><size>12 0.10 0.001</size></box></geometry>
+          <pose>0 -4 0.0005 0 0 0</pose>
+          <geometry><box><size>28 0.1 0.001</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
         </visual>
-        <visual name="parking_divider_at_x_2">
-          <pose>2 3.5 0.0005 0 0 0</pose>
-          <geometry><box><size>0.10 3 0.001</size></box></geometry>
+        <visual name="bay_near_side">
+          <pose>3.4 4.8 0.0005 0 0 0</pose>
+          <geometry><box><size>0.1 5.7 0.001</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
         </visual>
-        <visual name="parking_divider_at_x_5">
-          <pose>5 3.5 0.0005 0 0 0</pose>
-          <geometry><box><size>0.10 3 0.001</size></box></geometry>
+        <visual name="bay_far_side">
+          <pose>7 4.8 0.0005 0 0 0</pose>
+          <geometry><box><size>0.1 5.7 0.001</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
         </visual>
-        <visual name="parking_back_line">
-          <pose>3.5 5 0.0005 0 0 0</pose>
-          <geometry><box><size>3.1 0.10 0.001</size></box></geometry>
+        <visual name="bay_back">
+          <pose>5.2 7.6 0.0005 0 0 0</pose>
+          <geometry><box><size>3.6 0.1 0.001</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
         </visual>
       </link>
